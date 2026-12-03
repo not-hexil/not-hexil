@@ -33,6 +33,7 @@
 *Computer Science undergraduate student at **Eötvös Loránd University (ELTE)**, Class of 2029.*  
 *Actively exploring various domains across software engineering, systems, and intelligence to discover where my core focus lies.*
 
+A Generalist, trying to find the balance between art and technology. Since the rapid-development of AI, I've been churning out more of my backlog while still focusing on my core interests.
 </div>
 
 ---
