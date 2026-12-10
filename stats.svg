@@ -1,0 +1,45 @@
+<svg width="800" height="305" viewBox="0 0 800 305" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="bar-clip">
+      <rect x="30" y="215" width="740" height="10" rx="5" />
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0.5" y="0.5" width="799" height="304" rx="10" fill="#0d1117" stroke="#30363d" />
+
+  <!-- Header -->
+  <text x="30" y="38" fill="#58a6ff" font-size="16" font-weight="bold" font-family="monospace">@not-hexil // telemetry</text>
+  <text x="770" y="38" text-anchor="end" fill="#8b949e" font-size="12" font-family="monospace">last commit: 18s ago (not-hexil)</text>
+  <line x1="30" y1="52" x2="770" y2="52" stroke="#21262d" stroke-width="1" />
+
+  <!-- Stat Boxes -->
+  <g font-family="monospace">
+    <!-- Week -->
+    <rect x="30" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="45" y="95" fill="#8b949e" font-size="12">COMMITS (7D)</text>
+    <text x="45" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">44</text>
+
+    <!-- Month -->
+    <rect x="219" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="234" y="95" fill="#8b949e" font-size="12">COMMITS (30D)</text>
+    <text x="234" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">98</text>
+
+    <!-- Year -->
+    <rect x="408" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="423" y="95" fill="#8b949e" font-size="12">COMMITS (1Y)</text>
+    <text x="423" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">215</text>
+
+    <!-- Lines Added -->
+    <rect x="597" y="70" width="173" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="612" y="95" fill="#8b949e" font-size="12">LINES ADDED</text>
+    <text x="612" y="130" fill="#3fb950" font-size="24" font-weight="bold">+142,210</text>
+  </g>
+
+  <!-- Languages Section -->
+  <text x="30" y="198" fill="#8b949e" font-size="12" font-family="monospace">MOST USED LANGUAGES</text>
+  <g clip-path="url(#bar-clip)">
+    <rect x="30.00" y="215" width="275.22" height="10" fill="#3178c6" /><rect x="305.22" y="215" width="183.58" height="10" fill="#b07219" /><rect x="488.80" y="215" width="150.54" height="10" fill="#A97BFF" /><rect x="639.34" y="215" width="57.54" height="10" fill="#663399" /><rect x="696.88" y="215" width="46.85" height="10" fill="#e34c26" /><rect x="743.73" y="215" width="17.53" height="10" fill="#f1e05a" />
+  </g>
+  <circle cx="35" cy="244" r="5" fill="#3178c6" /><text x="46" y="248" fill="#c9d1d9" font-size="13" font-family="monospace">TypeScript <tspan fill="#8b949e">37.2%</tspan></text><circle cx="285" cy="244" r="5" fill="#b07219" /><text x="296" y="248" fill="#c9d1d9" font-size="13" font-family="monospace">Java <tspan fill="#8b949e">24.8%</tspan></text><circle cx="535" cy="244" r="5" fill="#A97BFF" /><text x="546" y="248" fill="#c9d1d9" font-size="13" font-family="monospace">Kotlin <tspan fill="#8b949e">20.3%</tspan></text><circle cx="35" cy="268" r="5" fill="#663399" /><text x="46" y="272" fill="#c9d1d9" font-size="13" font-family="monospace">CSS <tspan fill="#8b949e">7.8%</tspan></text><circle cx="285" cy="268" r="5" fill="#e34c26" /><text x="296" y="272" fill="#c9d1d9" font-size="13" font-family="monospace">HTML <tspan fill="#8b949e">6.3%</tspan></text><circle cx="535" cy="268" r="5" fill="#f1e05a" /><text x="546" y="272" fill="#c9d1d9" font-size="13" font-family="monospace">JavaScript <tspan fill="#8b949e">2.4%</tspan></text>
+</svg>
