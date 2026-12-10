@@ -77,3 +77,9 @@ A Generalist, trying to find the balance between art and technology. Since the r
   <img src="https://img.shields.io/badge/Cycling-FC4C02?style=for-the-badge&logo=strava&logoColor=white" alt="Cycling" />
   <img src="https://img.shields.io/badge/Literature-8B4513?style=for-the-badge&logo=gitbook&logoColor=white" alt="Literature" />
 </p>
+
+### GitHub Stats
+
+<p align="center">
+  <img src="./stats.svg" alt="GitHub Telemetry" />
+</p>
