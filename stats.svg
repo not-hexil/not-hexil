@@ -18,17 +18,17 @@
     <!-- Week -->
     <rect x="30" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
     <text x="45" y="95" fill="#8b949e" font-size="12">COMMITS (7D)</text>
-    <text x="45" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">43</text>
+    <text x="45" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">45</text>
 
     <!-- Month -->
     <rect x="219" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
     <text x="234" y="95" fill="#8b949e" font-size="12">COMMITS (30D)</text>
-    <text x="234" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">92</text>
+    <text x="234" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">94</text>
 
     <!-- Year -->
     <rect x="408" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
     <text x="423" y="95" fill="#8b949e" font-size="12">COMMITS (1Y)</text>
-    <text x="423" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">198</text>
+    <text x="423" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">200</text>
 
     <!-- Lines Added -->
     <rect x="597" y="70" width="173" height="82" rx="6" fill="#161b22" stroke="#30363d" />
