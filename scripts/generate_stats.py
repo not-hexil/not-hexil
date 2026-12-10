@@ -113,22 +113,11 @@ def fetch_total_additions(repos):
             continue
     return total_additions
 
-def format_time_ago(iso_str):
+def format_commit_date(iso_str):
     if not iso_str:
         return "N/A"
     dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
-    diff = datetime.now(timezone.utc) - dt
-    secs = int(diff.total_seconds())
-    if secs < 60:
-        return f"{secs}s ago"
-    mins = secs // 60
-    if mins < 60:
-        return f"{mins}m ago"
-    hours = mins // 60
-    if hours < 24:
-        return f"{hours}h ago"
-    days = hours // 24
-    return f"{days}d ago"
+    return dt.strftime("%d/%m/%y")
 
 def escape_xml(s):
     return (
@@ -158,7 +147,7 @@ def build_svg(data):
                 latest_commit_date = c_date
                 latest_repo = r["name"]
 
-    last_commit_str = f"{format_time_ago(latest_commit_date)} ({latest_repo})" if latest_commit_date else "N/A"
+    last_commit_str = f"{format_commit_date(latest_commit_date)} ({latest_repo})" if latest_commit_date else "N/A"
 
     # Aggregate language bytes
     lang_bytes = {}
@@ -211,7 +200,7 @@ def build_svg(data):
   <rect x="0.5" y="0.5" width="799" height="304" rx="10" fill="#0d1117" stroke="#30363d" />
 
   <!-- Header -->
-  <text x="30" y="38" fill="#58a6ff" font-size="16" font-weight="bold" font-family="monospace">@{escape_xml(USERNAME)} // telemetry</text>
+  <text x="30" y="38" fill="#58a6ff" font-size="16" font-weight="bold" font-family="monospace">@{escape_xml(USERNAME)}</text>
   <text x="770" y="38" text-anchor="end" fill="#8b949e" font-size="12" font-family="monospace">last commit: {escape_xml(last_commit_str)}</text>
   <line x1="30" y1="52" x2="770" y2="52" stroke="#21262d" stroke-width="1" />
 
