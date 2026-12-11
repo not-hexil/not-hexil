@@ -1,14 +1,12 @@
 import json
 import os
 import urllib.request
-import urllib.error
 from datetime import datetime, timezone, timedelta
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "not-hexil")
 TOKEN = os.environ["GH_TOKEN"]
 
 GRAPHQL_URL = "https://api.github.com/graphql"
-REST_URL = "https://api.github.com"
 
 # GitHub Linguist colors for your primary languages + fallback
 LANG_COLORS = {
@@ -64,7 +62,6 @@ def fetch_graphql_stats():
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
           nodes {
             name
-            nameWithOwner
             pushedAt
             defaultBranchRef {
               target {
@@ -97,22 +94,6 @@ def fetch_graphql_stats():
     res = request_json(GRAPHQL_URL, {"query": query, "variables": variables})
     return res["data"]["user"]
 
-def fetch_total_additions(repos):
-    total_additions = 0
-    for repo in repos:
-        full_name = repo["nameWithOwner"]
-        try:
-            # Uses contributor stats endpoint to get exact additions by USERNAME
-            stats = request_json(f"{REST_URL}/repos/{full_name}/stats/contributors")
-            if isinstance(stats, list):
-                for contributor in stats:
-                    author = contributor.get("author") or {}
-                    if author.get("login", "").lower() == USERNAME.lower():
-                        total_additions += sum(w.get("a", 0) for w in contributor.get("weeks", []))
-        except urllib.error.HTTPError:
-            continue
-    return total_additions
-
 def format_commit_date(iso_str):
     if not iso_str:
         return "N/A"
@@ -134,7 +115,6 @@ def build_svg(data):
     year_commits = data["year"]["totalCommitContributions"] + data["year"]["restrictedContributionsCount"]
 
     repos = data["repositories"]["nodes"]
-    total_additions = fetch_total_additions(repos)
 
     # Find latest commit across owned repos
     latest_commit_date = None
@@ -204,27 +184,22 @@ def build_svg(data):
   <text x="770" y="38" text-anchor="end" fill="#8b949e" font-size="12" font-family="monospace">last commit: {escape_xml(last_commit_str)}</text>
   <line x1="30" y1="52" x2="770" y2="52" stroke="#21262d" stroke-width="1" />
 
-  <!-- Stat Boxes -->
+  <!-- Stat Boxes (3 x 236px with 16px gaps) -->
   <g font-family="monospace">
     <!-- Week -->
-    <rect x="30" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="45" y="95" fill="#8b949e" font-size="12">COMMITS (7D)</text>
-    <text x="45" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">{week_commits:,}</text>
+    <rect x="30" y="70" width="236" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="46" y="95" fill="#8b949e" font-size="12">COMMITS (7D)</text>
+    <text x="46" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">{week_commits:,}</text>
 
     <!-- Month -->
-    <rect x="219" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="234" y="95" fill="#8b949e" font-size="12">COMMITS (30D)</text>
-    <text x="234" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">{month_commits:,}</text>
+    <rect x="282" y="70" width="236" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="298" y="95" fill="#8b949e" font-size="12">COMMITS (30D)</text>
+    <text x="298" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">{month_commits:,}</text>
 
     <!-- Year -->
-    <rect x="408" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="423" y="95" fill="#8b949e" font-size="12">COMMITS (1Y)</text>
-    <text x="423" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">{year_commits:,}</text>
-
-    <!-- Lines Added -->
-    <rect x="597" y="70" width="173" height="82" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="612" y="95" fill="#8b949e" font-size="12">LINES ADDED</text>
-    <text x="612" y="130" fill="#3fb950" font-size="24" font-weight="bold">+{total_additions:,}</text>
+    <rect x="534" y="70" width="236" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="550" y="95" fill="#8b949e" font-size="12">COMMITS (1Y)</text>
+    <text x="550" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">{year_commits:,}</text>
   </g>
 
   <!-- Languages Section -->
