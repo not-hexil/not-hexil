@@ -10,36 +10,31 @@
 
   <!-- Header -->
   <text x="30" y="38" fill="#58a6ff" font-size="16" font-weight="bold" font-family="monospace">@not-hexil</text>
-  <text x="770" y="38" text-anchor="end" fill="#8b949e" font-size="12" font-family="monospace">last commit: 10/12/26 (not-hexil)</text>
+  <text x="770" y="38" text-anchor="end" fill="#8b949e" font-size="12" font-family="monospace">last commit: 11/12/26 (not-hexil)</text>
   <line x1="30" y1="52" x2="770" y2="52" stroke="#21262d" stroke-width="1" />
 
-  <!-- Stat Boxes -->
+  <!-- Stat Boxes (3 x 236px with 16px gaps) -->
   <g font-family="monospace">
     <!-- Week -->
-    <rect x="30" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="45" y="95" fill="#8b949e" font-size="12">COMMITS (7D)</text>
-    <text x="45" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">45</text>
+    <rect x="30" y="70" width="236" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="46" y="95" fill="#8b949e" font-size="12">COMMITS (7D)</text>
+    <text x="46" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">40</text>
 
     <!-- Month -->
-    <rect x="219" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="234" y="95" fill="#8b949e" font-size="12">COMMITS (30D)</text>
-    <text x="234" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">94</text>
+    <rect x="282" y="70" width="236" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="298" y="95" fill="#8b949e" font-size="12">COMMITS (30D)</text>
+    <text x="298" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">100</text>
 
     <!-- Year -->
-    <rect x="408" y="70" width="172" height="82" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="423" y="95" fill="#8b949e" font-size="12">COMMITS (1Y)</text>
-    <text x="423" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">200</text>
-
-    <!-- Lines Added -->
-    <rect x="597" y="70" width="173" height="82" rx="6" fill="#161b22" stroke="#30363d" />
-    <text x="612" y="95" fill="#8b949e" font-size="12">LINES ADDED</text>
-    <text x="612" y="130" fill="#3fb950" font-size="24" font-weight="bold">+4,210,014</text>
+    <rect x="534" y="70" width="236" height="82" rx="6" fill="#161b22" stroke="#30363d" />
+    <text x="550" y="95" fill="#8b949e" font-size="12">COMMITS (1Y)</text>
+    <text x="550" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">206</text>
   </g>
 
   <!-- Languages Section -->
   <text x="30" y="198" fill="#8b949e" font-size="12" font-family="monospace">MOST USED LANGUAGES</text>
   <g clip-path="url(#bar-clip)">
-    <rect x="30.00" y="215" width="641.77" height="10" fill="#dea584" /><rect x="671.77" y="215" width="52.13" height="10" fill="#555555" /><rect x="723.89" y="215" width="16.76" height="10" fill="#3572A5" /><rect x="740.66" y="215" width="8.95" height="10" fill="#3178c6" /><rect x="749.61" y="215" width="7.54" height="10" fill="#438eff" /><rect x="757.15" y="215" width="2.27" height="10" fill="#b07219" />
+    <rect x="30.00" y="215" width="641.77" height="10" fill="#dea584" /><rect x="671.77" y="215" width="52.13" height="10" fill="#555555" /><rect x="723.90" y="215" width="16.76" height="10" fill="#3572A5" /><rect x="740.66" y="215" width="8.95" height="10" fill="#3178c6" /><rect x="749.61" y="215" width="7.54" height="10" fill="#438eff" /><rect x="757.15" y="215" width="2.27" height="10" fill="#b07219" />
   </g>
   <circle cx="35" cy="244" r="5" fill="#dea584" /><text x="46" y="248" fill="#c9d1d9" font-size="13" font-family="monospace">Rust <tspan fill="#8b949e">86.7%</tspan></text><circle cx="285" cy="244" r="5" fill="#555555" /><text x="296" y="248" fill="#c9d1d9" font-size="13" font-family="monospace">C <tspan fill="#8b949e">7.0%</tspan></text><circle cx="535" cy="244" r="5" fill="#3572A5" /><text x="546" y="248" fill="#c9d1d9" font-size="13" font-family="monospace">Python <tspan fill="#8b949e">2.3%</tspan></text><circle cx="35" cy="268" r="5" fill="#3178c6" /><text x="46" y="272" fill="#c9d1d9" font-size="13" font-family="monospace">TypeScript <tspan fill="#8b949e">1.2%</tspan></text><circle cx="285" cy="268" r="5" fill="#438eff" /><text x="296" y="272" fill="#c9d1d9" font-size="13" font-family="monospace">Objective-C <tspan fill="#8b949e">1.0%</tspan></text><circle cx="535" cy="268" r="5" fill="#b07219" /><text x="546" y="272" fill="#c9d1d9" font-size="13" font-family="monospace">Java <tspan fill="#8b949e">0.3%</tspan></text>
 </svg>
