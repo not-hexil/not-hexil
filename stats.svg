@@ -18,7 +18,7 @@
     <!-- Week -->
     <rect x="30" y="70" width="236" height="82" rx="6" fill="#161b22" stroke="#30363d" />
     <text x="46" y="95" fill="#8b949e" font-size="12">COMMITS (7D)</text>
-    <text x="46" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">40</text>
+    <text x="46" y="130" fill="#f0f6fc" font-size="24" font-weight="bold">30</text>
 
     <!-- Month -->
     <rect x="282" y="70" width="236" height="82" rx="6" fill="#161b22" stroke="#30363d" />
