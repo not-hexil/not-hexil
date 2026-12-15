@@ -66,7 +66,7 @@ literature/       →  reading, creative writing, blogging and everything adjace
 
 <img width="100%" src="./profile/dashboard.svg" alt="github stats, streak and languages">
 
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=not-hexil&bg_color=1e1e2e&color=cdd6f4&line=cba6f7&point=f5c2e7&area=true&area_color=cba6f7&hide_border=true" alt="activity graph">
+<img width="100%" src="./profile/activity.svg" alt="activity graph">
 
 ### `~ ❯ exit`
 
