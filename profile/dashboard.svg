@@ -33,7 +33,7 @@
     <g class="fi" style="animation-delay:1.35s">
       <circle cx="31" cy="91" r="4.5" fill="#f5c2e7"/>
       <text x="46" y="96" class="sl">Total Commits:</text>
-      <text x="262" y="96" class="sv">89</text>
+      <text x="262" y="96" class="sv">90</text>
     </g>
     <g class="fi" style="animation-delay:1.50s">
       <circle cx="31" cy="117" r="4.5" fill="#f5c2e7"/>
@@ -58,7 +58,7 @@
     <line x1="346.6666666666667" y1="28" x2="346.6666666666667" y2="167" stroke="#313244"/>
 
     <g class="fi" style="animation-delay:1.35s">
-      <text x="86.66666666666667" y="84" text-anchor="middle" class="num">252</text>
+      <text x="86.66666666666667" y="84" text-anchor="middle" class="num">253</text>
       <text x="86.66666666666667" y="120" text-anchor="middle" class="lbl">Total Contributions</text>
       <text x="86.66666666666667" y="145" text-anchor="middle" class="dt">1 Jan 2024 – 15 Dec 2026</text>
     </g>
@@ -84,70 +84,70 @@
       <g class="fi" style="animation-delay:1.20s">
         <circle cx="30" cy="68" r="4.5" fill="#cba6f7"/>
         <text x="42" y="72" class="ln-n">TypeScript</text>
-        <text x="263" y="72" text-anchor="end" class="ln-p">36.14%</text>
+        <text x="263" y="72" text-anchor="end" class="ln-p">44.70%</text>
       </g>
       <rect x="25" y="81" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="81" width="86.0" height="6" rx="3" fill="#cba6f7" class="grow" style="animation-delay:1.20s"/>
+      <rect x="25" y="81" width="106.4" height="6" rx="3" fill="#cba6f7" class="grow" style="animation-delay:1.20s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:1.35s">
         <circle cx="30" cy="108.71428571428572" r="4.5" fill="#f5c2e7"/>
         <text x="42" y="112.71428571428572" class="ln-n">Java</text>
-        <text x="263" y="112.71428571428572" text-anchor="end" class="ln-p">24.37%</text>
+        <text x="263" y="112.71428571428572" text-anchor="end" class="ln-p">17.07%</text>
       </g>
       <rect x="25" y="121.71428571428572" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="121.71428571428572" width="58.0" height="6" rx="3" fill="#f5c2e7" class="grow" style="animation-delay:1.35s"/>
+      <rect x="25" y="121.71428571428572" width="40.6" height="6" rx="3" fill="#f5c2e7" class="grow" style="animation-delay:1.35s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:1.50s">
         <circle cx="30" cy="149.42857142857144" r="4.5" fill="#fab387"/>
-        <text x="42" y="153.42857142857144" class="ln-n">Kotlin</text>
-        <text x="263" y="153.42857142857144" text-anchor="end" class="ln-p">19.99%</text>
+        <text x="42" y="153.42857142857144" class="ln-n">CSS</text>
+        <text x="263" y="153.42857142857144" text-anchor="end" class="ln-p">14.43%</text>
       </g>
       <rect x="25" y="162.42857142857144" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="162.42857142857144" width="47.6" height="6" rx="3" fill="#fab387" class="grow" style="animation-delay:1.50s"/>
+      <rect x="25" y="162.42857142857144" width="34.3" height="6" rx="3" fill="#fab387" class="grow" style="animation-delay:1.50s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:1.65s">
         <circle cx="30" cy="190.14285714285714" r="4.5" fill="#f9e2af"/>
-        <text x="42" y="194.14285714285714" class="ln-n">CSS</text>
-        <text x="263" y="194.14285714285714" text-anchor="end" class="ln-p">7.59%</text>
+        <text x="42" y="194.14285714285714" class="ln-n">Kotlin</text>
+        <text x="263" y="194.14285714285714" text-anchor="end" class="ln-p">14.00%</text>
       </g>
       <rect x="25" y="203.14285714285714" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="203.14285714285714" width="18.1" height="6" rx="3" fill="#f9e2af" class="grow" style="animation-delay:1.65s"/>
+      <rect x="25" y="203.14285714285714" width="33.3" height="6" rx="3" fill="#f9e2af" class="grow" style="animation-delay:1.65s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:1.80s">
         <circle cx="30" cy="230.85714285714286" r="4.5" fill="#a6e3a1"/>
         <text x="42" y="234.85714285714286" class="ln-n">HTML</text>
-        <text x="263" y="234.85714285714286" text-anchor="end" class="ln-p">6.22%</text>
+        <text x="263" y="234.85714285714286" text-anchor="end" class="ln-p">4.36%</text>
       </g>
       <rect x="25" y="243.85714285714286" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="243.85714285714286" width="14.8" height="6" rx="3" fill="#a6e3a1" class="grow" style="animation-delay:1.80s"/>
+      <rect x="25" y="243.85714285714286" width="10.4" height="6" rx="3" fill="#a6e3a1" class="grow" style="animation-delay:1.80s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:1.95s">
         <circle cx="30" cy="271.57142857142856" r="4.5" fill="#94e2d5"/>
         <text x="42" y="275.57142857142856" class="ln-n">JavaScript</text>
-        <text x="263" y="275.57142857142856" text-anchor="end" class="ln-p">4.17%</text>
+        <text x="263" y="275.57142857142856" text-anchor="end" class="ln-p">3.58%</text>
       </g>
       <rect x="25" y="284.57142857142856" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="284.57142857142856" width="9.9" height="6" rx="3" fill="#94e2d5" class="grow" style="animation-delay:1.95s"/>
+      <rect x="25" y="284.57142857142856" width="8.5" height="6" rx="3" fill="#94e2d5" class="grow" style="animation-delay:1.95s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:2.10s">
         <circle cx="30" cy="312.2857142857143" r="4.5" fill="#89dceb"/>
         <text x="42" y="316.2857142857143" class="ln-n">C</text>
-        <text x="263" y="316.2857142857143" text-anchor="end" class="ln-p">1.24%</text>
+        <text x="263" y="316.2857142857143" text-anchor="end" class="ln-p">0.87%</text>
       </g>
       <rect x="25" y="325.2857142857143" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="325.2857142857143" width="2.9" height="6" rx="3" fill="#89dceb" class="grow" style="animation-delay:2.10s"/>
+      <rect x="25" y="325.2857142857143" width="2.1" height="6" rx="3" fill="#89dceb" class="grow" style="animation-delay:2.10s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:2.25s">
         <circle cx="30" cy="353" r="4.5" fill="#b4befe"/>
-        <text x="42" y="357" class="ln-n">PowerShell</text>
-        <text x="263" y="357" text-anchor="end" class="ln-p">0.13%</text>
+        <text x="42" y="357" class="ln-n">MDX</text>
+        <text x="263" y="357" text-anchor="end" class="ln-p">0.80%</text>
       </g>
       <rect x="25" y="366" width="238" height="6" rx="3" fill="#45475a"/>
       <rect x="25" y="366" width="2.0" height="6" rx="3" fill="#b4befe" class="grow" style="animation-delay:2.25s"/>
