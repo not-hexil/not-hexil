@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="376" viewBox="0 0 820 376" role="img" aria-label="helix fastfetch card">
+  <style>
+    text  { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; }
+    .d    { fill: #6c7086; }
+    .v    { fill: #cdd6f4; }
+    .ttl  { fill: #cba6f7; font-weight: 700; }
+    .at   { fill: #6c7086; }
+    .hn   { fill: #f5c2e7; font-weight: 700; }
+    .k1   { fill: #f5c2e7; font-weight: 700; }
+    .k2   { fill: #89b4fa; font-weight: 700; }
+    .k3   { fill: #a6e3a1; font-weight: 700; }
+    .b1   { fill: #f5c2e7; }
+    .b2   { fill: #89b4fa; }
+    .b3   { fill: #a6e3a1; }
+    .bz   { fill: #585b70; }
+    .cur  { fill: #f5e0dc; animation: blink 1s steps(1) infinite; }
+    .art text { font-family: "DejaVu Sans Mono", "Segoe UI Symbol", "Apple Braille", monospace; font-size: 20px; }
+    .art  { animation: bob 3s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+  </style>
+
+  <!-- window -->
+  <rect width="820" height="376" rx="14" fill="#1e1e2e"/>
+  <rect width="820" height="376" rx="14" fill="none" stroke="#313244" stroke-width="2"/>
+  <circle cx="24" cy="22" r="6" fill="#f38ba8"/>
+  <circle cx="44" cy="22" r="6" fill="#f9e2af"/>
+  <circle cx="64" cy="22" r="6" fill="#a6e3a1"/>
+  <text x="410" y="27" text-anchor="middle" class="d">helix@galib: ~ — fastfetch</text>
+
+  <!-- braille art -->
+  <g class="art" xml:space="preserve">
+    <text x="40" y="118" fill="#89dceb">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣔</text>
+    <text x="40" y="138" fill="#74c7ec">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠊⡆⠀⠀⠀⣤⡎⠁</text>
+    <text x="40" y="158" fill="#89b4fa">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⠒⠂⢁⣄⡈⠢⡠⠊⠠⠃⠀</text>
+    <text x="40" y="178" fill="#b4befe">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡦⢀⣿⡄⢾⣿⡿⠊⠀⠠⠃⢀⠃</text>
+    <text x="40" y="198" fill="#cba6f7">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⡷⠂⠀⠀⠈⠀⡃⠀⠙⠀</text>
+    <text x="40" y="218" fill="#f5c2e7">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠂⡇⠀⠀⠀⠀⠐⡇⠀⠀⠀</text>
+    <text x="40" y="238" fill="#f2cdcd">⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⠚⢒⠰⠃⠀⠀⠀⠠⠂⢳⠀⠀⠀</text>
+    <text x="40" y="258" fill="#f38ba8">⠀⠀⣀⠤⢶⣶⣶⠒⣬⡠⠂⠁⠊⠀⠀⠀⠐⠁⠀⠀⠆⠀⠀</text>
+    <text x="40" y="278" fill="#eba0ac">⢠⠿⣿⣧⠀⢿⣿⡇⡟⠀⠀⢸⠀⠀⠀⠘⠀⠀⠀⢀⠃⠀⠀</text>
+    <text x="40" y="298" fill="#fab387">⠈⠁⠛⠛⠃⠼⠛⠶⠧⠄⠠⠀⠒⠀⠤⠤⠀⠤⠤⠥⠀⠀⠀</text>
+  </g>
+
+  <!-- fastfetch modules -->
+  <g xml:space="preserve">
+    <text x="410" y="64"><tspan class="hn">helix</tspan><tspan class="at">@</tspan><tspan class="ttl">galib</tspan></text>
+
+    <text x="410" y="88" class="b1">┌──────────────── identity ────────────────┐</text>
+    <text x="410" y="108"><tspan class="k1"> user     </tspan><tspan class="v">galib (helix)</tspan></text>
+    <text x="410" y="128"><tspan class="bz"> ├ </tspan><tspan class="k1">loc    </tspan><tspan class="v">Budapest, Hungary</tspan></text>
+    <text x="410" y="148"><tspan class="bz"> └ </tspan><tspan class="k1">uptime </tspan><tspan class="v">20 years, 0 segfaults admitted</tspan></text>
+
+    <text x="410" y="168" class="b2">├─────────────── education ────────────────┤</text>
+    <text x="410" y="188"><tspan class="k2"> uni      </tspan><tspan class="v">ELTE · BSc Computer Science</tspan></text>
+    <text x="410" y="208"><tspan class="bz"> ├ </tspan><tspan class="k2">grant  </tspan><tspan class="v">Stipendium Hungaricum</tspan></text>
+    <text x="410" y="228"><tspan class="bz"> ├ </tspan><tspan class="k2">prev   </tspan><tspan class="v">North South University</tspan></text>
+    <text x="410" y="248"><tspan class="bz"> └ </tspan><tspan class="k2">cert   </tspan><tspan class="v">LF · LFD103</tspan></text>
+
+    <text x="410" y="268" class="b3">├───────────────── focus ──────────────────┤</text>
+    <text x="410" y="288"><tspan class="k3"> main     </tspan><tspan class="v">kernels · ai/ml · linux</tspan></text>
+    <text x="410" y="308"><tspan class="bz"> └ </tspan><tspan class="k3">side   </tspan><tspan class="v">game dev · literature</tspan><tspan class="cur"> ▍</tspan></text>
+
+    <text x="410" y="328" class="bz">└──────────────────────────────────────────┘</text>
+  </g>
+
+  <!-- colors module -->
+  <circle cx="420" cy="348" r="6" fill="#f38ba8"/>
+  <circle cx="440" cy="348" r="6" fill="#fab387"/>
+  <circle cx="460" cy="348" r="6" fill="#f9e2af"/>
+  <circle cx="480" cy="348" r="6" fill="#a6e3a1"/>
+  <circle cx="500" cy="348" r="6" fill="#94e2d5"/>
+  <circle cx="520" cy="348" r="6" fill="#89b4fa"/>
+  <circle cx="540" cy="348" r="6" fill="#cba6f7"/>
+  <circle cx="560" cy="348" r="6" fill="#f5c2e7"/>
+</svg>

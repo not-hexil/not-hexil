@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="190" viewBox="0 0 820 190" role="img" aria-label="the mischievous raccoon will be back with more unwanted development soon enough!">
+  <defs>
+    <clipPath id="card"><rect width="820" height="190" rx="10"/></clipPath>
+  </defs>
+  <style>
+    .q   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 18px; fill: #cdd6f4; }
+    .txt { animation: hold 14s linear infinite; }
+    .t1  { animation: t1 14s infinite; }
+    .t2  { animation: t2 14s infinite; }
+    .v1  { animation: v1 14s infinite; }
+    .v2  { animation: v2 14s infinite; }
+    .px  { fill: none; stroke-width: 2; stroke-dasharray: 2 0.5; }
+    .cur { animation: blink 1s steps(1) infinite; }
+    .tail { transform-origin: 129px 120px; animation: wag 1.8s ease-in-out infinite; }
+    .eyes { transform-origin: 0 78.75px; animation: shut 4.5s infinite; }
+    @keyframes hold  { 0%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes t1 {
+      0%   { transform: translateX(0); animation-timing-function: steps(36, end); }
+      20%  { transform: translateX(388.8px); animation-timing-function: step-end; }
+      96%, 100% { transform: translateX(0); }
+    }
+    @keyframes t2 {
+      0%   { transform: translateX(0); animation-timing-function: step-end; }
+      20%  { transform: translateX(0); animation-timing-function: steps(43, end); }
+      45%  { transform: translateX(464.4px); animation-timing-function: step-end; }
+      96%, 100% { transform: translateX(0); }
+    }
+    @keyframes v1 { 0% { opacity: 1; animation-timing-function: step-end; } 20% { opacity: 0; animation-timing-function: step-end; } 96%, 100% { opacity: 1; } }
+    @keyframes v2 { 0% { opacity: 0; animation-timing-function: step-end; } 20% { opacity: 1; animation-timing-function: step-end; } 96%, 100% { opacity: 0; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes wag   { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
+    @keyframes shut  { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="820" height="190" fill="#1e1e2e"/>
+
+    <!-- raccoon (braille dots), tail wags, eyes blink -->
+    <path d="M56.5 21h9.5M136.5 21h9.5M51.5 23.5h19.5M131.5 23.5h17M51.5 26h22M129 26h9.5M141.5 26h9.5M49 28.5h7M66.5 28.5h9.5M126.5 28.5h9.5M146.5 28.5h4.5M49 31h7M69 31h7M84 31h34.5M124 31h9.5M146.5 31h4.5M49 33.5h7M71.5 33.5h59.5M146.5 33.5h4.5M49 36h7M74 36h14.5M114 36h14.5M146.5 36h4.5M51.5 38.5h4.5M76.5 38.5h4.5M121.5 38.5h4.5M144 38.5h7M51.5 41h7M64 41h7M131.5 41h4.5M144 41h7M51.5 43.5h7M61.5 43.5h9.5M131.5 43.5h9.5M144 43.5h4.5M54 46h14.5M134 46h14.5M54 48.5h12M136.5 48.5h9.5M54 51h9.5M76.5 51h14.5M109 51h17M139 51h9.5M51.5 53.5h9.5M66.5 53.5h27M109 53.5h27M141.5 53.5h7M51.5 56h29.5M89 56h4.5M106.5 56h7M121.5 56h29.5M49 58.5h22M89 58.5h7M106.5 58.5h7M131.5 58.5h19.5M49 61h14.5M86.5 61h9.5M106.5 61h7M139 61h14.5M46.5 63.5h12M79 63.5h17M106.5 63.5h17M144 63.5h12M46.5 66h7M66.5 66h29.5M106.5 66h29.5M149 66h7M44 68.5h7M61.5 68.5h24.5M91.5 68.5h4.5M104 68.5h7M116.5 68.5h24.5M151.5 68.5h4.5M44 71h7M56.5 71h14.5M91.5 71h4.5M104 71h7M131.5 71h14.5M151.5 71h7M44 73.5h4.5M54 73.5h9.5M91.5 73.5h7M104 73.5h7M136.5 73.5h12M151.5 73.5h7M44 76h4.5M51.5 76h9.5M91.5 76h7M104 76h4.5M141.5 76h9.5M154 76h4.5M41.5 78.5h14.5M94 78.5h4.5M104 78.5h4.5M144 78.5h14.5M41.5 81h12M91.5 81h7M104 81h4.5M146.5 81h14.5M41.5 83.5h9.5M91.5 83.5h19.5M149 83.5h12M41.5 86h7M89 86h24.5M151.5 86h9.5M41.5 88.5h7M84 88.5h12M106.5 88.5h12M154 88.5h7M41.5 91h9.5M84 91h7M111.5 91h7M151.5 91h7M44 93.5h34.5M81.5 93.5h7M114 93.5h7M124 93.5h34.5M46.5 96h39.5M96.5 96h7M116.5 96h39.5M74 98.5h12M94 98.5h14.5M116.5 98.5h9.5M79 101h7M91.5 101h19.5M114 101h9.5M81.5 103.5h14.5M106.5 103.5h12M84 106h12M106.5 106h12M86.5 108.5h12M104 108.5h12M51.5 111h14.5M89 111h24.5M44 113.5h27M94 113.5h14.5M41.5 116h34.5M36.5 118.5h19.5M69 118.5h14.5M34 121h9.5M49 121h7M74 121h54.5M31.5 123.5h9.5M49 123.5h7M81.5 123.5h39.5M31.5 126h7M49 126h7M81.5 126h7M91.5 126h19.5M29 128.5h7M49 128.5h7M81.5 128.5h7M104 128.5h4.5M29 131h7M51.5 131h4.5M79 131h7M104 131h4.5M29 133.5h4.5M51.5 133.5h4.5M79 133.5h7M104 133.5h4.5M26.5 136h7M51.5 136h7M79 136h7M104 136h4.5M26.5 138.5h7M51.5 138.5h7M79 138.5h4.5M104 138.5h4.5M26.5 141h4.5M54 141h7M79 141h4.5M104 141h7M26.5 143.5h4.5M54 143.5h7M79 143.5h4.5M104 143.5h7M26.5 146h7M56.5 146h7M79 146h4.5M106.5 146h4.5M26.5 148.5h7M59 148.5h7M79 148.5h4.5M106.5 148.5h7M26.5 151h7M59 151h9.5M79 151h7M109 151h7M29 153.5h4.5M56.5 153.5h14.5M79 153.5h7M109 153.5h7M29 156h7M51.5 156h24.5M81.5 156h4.5M111.5 156h7M29 158.5h7M49 158.5h9.5M66.5 158.5h22M114 158.5h9.5M31.5 161h7M49 161h7M71.5 161h17M116.5 161h17M34 163.5h7M46.5 163.5h7M76.5 163.5h19.5M116.5 163.5h17M34 166h17M84 166h44.5M36.5 168.5h12M91.5 168.5h29.5" class="px" stroke="#b4befe"/>
+    <path class="tail px" d="M119 103.5h2M151.5 103.5h19.5M144 106h27M139 108.5h17M166.5 108.5h4.5M134 111h14.5M166.5 111h4.5M129 113.5h12M166.5 113.5h4.5M124 116h14.5M164 116h7M119 118.5h14.5M164 118.5h7M129 121h4.5M164 121h4.5M129 123.5h7M164 123.5h4.5M131.5 126h7M161.5 126h7M131.5 128.5h9.5M161.5 128.5h4.5M134 131h9.5M159 131h7M139 133.5h9.5M159 133.5h7M141.5 136h12M156.5 136h7M146.5 138.5h17M151.5 141h9.5M151.5 143.5h7M149 146h7M151.5 148.5h4.5M141.5 153.5h4.5M139 156h7" stroke="#b4befe"/>
+    <path class="eyes px" d="M79 76h7M116.5 76h4.5M79 78.5h7M116.5 78.5h7M81.5 81h2M116.5 81h4.5" stroke="#f5e0dc"/>
+
+    <!-- quote, two lines, typed by sliding covers + block cursors -->
+    <g class="txt">
+      <text x="210" y="92" class="q" textLength="388.8" lengthAdjust="spacing">the mischievous raccoon will be back</text>
+      <text x="210" y="124" class="q" textLength="464.4" lengthAdjust="spacing">with more unwanted development soon enough!</text>
+    </g>
+    <g class="t1">
+      <rect x="210" y="72" width="820" height="28" fill="#1e1e2e"/>
+      <g class="v1"><rect x="210" y="76" width="10.8" height="21" fill="#f5e0dc" class="cur"/></g>
+    </g>
+    <g class="t2">
+      <rect x="210" y="104" width="820" height="28" fill="#1e1e2e"/>
+      <g class="v2"><rect x="210" y="108" width="10.8" height="21" fill="#f5e0dc" class="cur"/></g>
+    </g>
+  </g>
+</svg>
