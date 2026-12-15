@@ -41,7 +41,7 @@ jobs:
           GH_USER: not-hexil
           CARD_NAME: helix
           OUT_DIR: profile
-          HIDE_LANGS: ""
+          HIDE_LANGS: "HTML,CSS,MDX"
           OWN_ORGS: "hel-atelier,Zentra-Design"
 
       - name: Commit
