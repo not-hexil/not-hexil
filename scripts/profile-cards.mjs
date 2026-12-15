@@ -1,9 +1,17 @@
+// Generates two cards from the GitHub GraphQL API. No dependencies, Node 24.
+//   profile/dashboard.svg — stats + streak (left), most used languages (right)
+//   profile/activity.svg  — contributions over the last 31 days
+//
+// Stars + languages: non-fork repos you own, plus every non-fork repo in the
+// organizations listed in OWN_ORGS (orgs you own, e.g. per-project splits).
+//
 // Env:
 //   GH_TOKEN     required — PAT (public + private) or GITHUB_TOKEN (public only)
 //   GH_USER      required — GitHub login
 //   CARD_NAME    optional — name shown in the stats title (default: GH_USER)
 //   OUT_DIR      optional — output directory (default: profile)
 //   HIDE_LANGS   optional — comma-separated languages to skip, e.g. "HTML,CSS"
+//   OWN_ORGS     optional — comma-separated org logins you own, counted like your own repos
 //   STATS_SCOPE  optional — "private" | "public", for logging only
 
 import { mkdir, writeFile } from "node:fs/promises";
@@ -14,12 +22,9 @@ const USER = process.env.GH_USER;
 const NAME = process.env.CARD_NAME || USER;
 const OUT_DIR = process.env.OUT_DIR ?? "profile";
 const SCOPE = process.env.STATS_SCOPE ?? "unknown";
-const HIDE_LANGS = new Set(
-  (process.env.HIDE_LANGS ?? "")
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean),
-);
+const list = (v) => (v ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+const OWN_ORGS = list(process.env.OWN_ORGS);
+const HIDE_LANGS = new Set(list(process.env.HIDE_LANGS).map((x) => x.toLowerCase()));
 
 if (!TOKEN || !USER) {
   console.error("GH_TOKEN and GH_USER are required");
@@ -28,7 +33,7 @@ if (!TOKEN || !USER) {
 
 // ---------- theme ----------
 
-// Catppuccin Mocha full palette
+// Catppuccin Mocha — full palette
 const MOCHA = {
   rosewater: "#f5e0dc",
   flamingo: "#f2cdcd",
@@ -58,7 +63,7 @@ const MOCHA = {
   crust: "#11111b",
 };
 
-// semantic roles
+// semantic roles — tweak here, not in the renderers
 const C = {
   bg: MOCHA.base,
   grid: MOCHA.surface0,
@@ -84,17 +89,17 @@ const LANG_COLORS = [
 
 const FONT = `'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif`;
 
-// animation timing (seconds)
+// animation timing (seconds) — the delay gives the page time to settle
 const ANIM = {
-  delay: 1.2,
-  fade: 1.2,
-  stagger: 0.15,
-  ring: 3,
-  bar: 2.4,
-  line: 3.5,
+  delay: 1.2,   // before anything starts
+  fade: 1.2,    // fade-in duration
+  stagger: 0.15, // gap between consecutive items
+  ring: 3,      // streak ring
+  bar: 2.4,     // language bars
+  line: 3.5,    // activity line
 };
 
-// raccoon, braille art
+// raccoon, braille art — each dot is drawn as a pixel; swap in any braille art
 const RACCOON = [
   "⠀⠀⠀⠀⠀⠀⠀⣠⠴⠶⢤⡀⠀⠀⠀⠀⠀⠀⠀⢀⠴⠚⠳⡄⠀⠀⠀⠀",
   "⠀⠀⠀⠀⠀⠀⢠⡏⡰⣖⣄⠙⠦⠶⠞⠚⠚⠲⠖⠁⣴⣭⣣⣿⠀⠀⠀⠀",
@@ -131,6 +136,7 @@ const fmtNum = (n) => n.toLocaleString("en-US");
 const delay = (i = 0) => `animation-delay:${(ANIM.delay + i * ANIM.stagger).toFixed(2)}s`;
 
 function brailleDots(lines) {
+  // [dx, dy, bit] for the 8 braille dots
   const map = [[0, 0, 0x01], [0, 1, 0x02], [0, 2, 0x04], [1, 0, 0x08], [1, 1, 0x10], [1, 2, 0x20], [0, 3, 0x40], [1, 3, 0x80]];
   const pts = [];
   lines.forEach((line, row) => {
@@ -146,7 +152,7 @@ function brailleDots(lines) {
 
 // ---------- data ----------
 
-async function gql(query, variables) {
+async function gql(query, variables, { partial = false } = {}) {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: {
@@ -158,7 +164,11 @@ async function gql(query, variables) {
   });
   if (!res.ok) throw new Error(`GraphQL HTTP ${res.status}: ${await res.text()}`);
   const json = await res.json();
-  if (json.errors) throw new Error(`GraphQL errors: ${JSON.stringify(json.errors)}`);
+  if (json.errors) {
+    // partial: keep whatever resolved (e.g. an org the token can't see) and warn
+    if (!partial || !json.data) throw new Error(`GraphQL errors: ${JSON.stringify(json.errors)}`);
+    for (const e of json.errors) console.warn(`::warning::${e.message}`);
+  }
   return json.data;
 }
 
@@ -172,17 +182,27 @@ const PROFILE_QUERY = `
     }
   }`;
 
-const REPOS_QUERY = `
-  query($login: String!, $cursor: String) {
-    user(login: $login) {
-      repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false) {
+const REPO_PAGE = `
         pageInfo { hasNextPage endCursor }
         nodes {
           stargazerCount
           languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
             edges { size node { name } }
           }
-        }
+        }`;
+
+const USER_REPOS_QUERY = `
+  query($login: String!, $cursor: String) {
+    owner: user(login: $login) {
+      repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false) {${REPO_PAGE}
+      }
+    }
+  }`;
+
+const ORG_REPOS_QUERY = `
+  query($login: String!, $cursor: String) {
+    owner: organization(login: $login) {
+      repositories(first: 100, after: $cursor, isFork: false) {${REPO_PAGE}
       }
     }
   }`;
@@ -208,20 +228,36 @@ async function fetchProfile() {
 async function fetchRepos() {
   let stars = 0;
   const langBytes = new Map();
-  let cursor = null;
+  const counted = [];
 
-  do {
-    const { user } = await gql(REPOS_QUERY, { login: USER, cursor });
-    const page = user.repositories;
-    for (const repo of page.nodes) {
-      stars += repo.stargazerCount;
-      for (const { size, node } of repo.languages.edges) {
-        if (HIDE_LANGS.has(node.name.toLowerCase())) continue;
-        langBytes.set(node.name, (langBytes.get(node.name) ?? 0) + size);
+  const owners = [
+    { login: USER, query: USER_REPOS_QUERY },
+    ...OWN_ORGS.map((login) => ({ login, query: ORG_REPOS_QUERY })),
+  ];
+
+  for (const { login, query } of owners) {
+    let cursor = null;
+    let repos = 0;
+    do {
+      // partial: an org the token can't see is skipped with a warning, not a failed run
+      const data = await gql(query, { login, cursor }, { partial: query === ORG_REPOS_QUERY });
+      const page = data?.owner?.repositories;
+      if (!page) {
+        console.warn(`::warning::skipped ${login} (not found or not accessible with this token)`);
+        break;
       }
-    }
-    cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
-  } while (cursor);
+      for (const repo of page.nodes) {
+        stars += repo.stargazerCount;
+        repos++;
+        for (const { size, node } of repo.languages.edges) {
+          if (HIDE_LANGS.has(node.name.toLowerCase())) continue;
+          langBytes.set(node.name, (langBytes.get(node.name) ?? 0) + size);
+        }
+      }
+      cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
+    } while (cursor);
+    counted.push(`${login} (${repos})`);
+  }
 
   const total = [...langBytes.values()].reduce((a, b) => a + b, 0) || 1;
   const langs = [...langBytes.entries()]
@@ -229,7 +265,7 @@ async function fetchRepos() {
     .slice(0, 8)
     .map(([name, bytes]) => ({ name, pct: (bytes / total) * 100 }));
 
-  return { stars, langs };
+  return { stars, langs, counted };
 }
 
 async function fetchYears(createdAt) {
@@ -237,6 +273,7 @@ async function fetchYears(createdAt) {
   const days = new Map();
   let commits = 0;
 
+  // contributionsCollection accepts at most a one-year span per request
   let from = new Date(createdAt);
   while (from < now) {
     const next = new Date(from);
@@ -273,6 +310,7 @@ function computeStreaks(days) {
     }
   }
 
+  // a zero-contribution "today" doesn't break the current streak yet
   let i = days.length - 1;
   if (i >= 0 && days[i].count === 0) i--;
 
@@ -346,6 +384,7 @@ function statsPanel(stats) {
     })
     .join("\n    ");
 
+  // raccoon, right-aligned and vertically centered
   const { pts, cols, rows: rRows } = brailleDots(RACCOON);
   const dot = 2.5, size = 2;
   const artW = cols * dot, artH = rRows * dot;
@@ -395,6 +434,7 @@ function streakPanel(s, y0) {
 
 function langsPanel(langs, x0, w, h) {
   const barW = w - 50;
+  // spread rows over the full panel height, capped so few languages don't float apart
   const rowH = langs.length > 1 ? Math.min(44, (h - 117) / (langs.length - 1)) : 0;
 
   const rows = langs
@@ -477,6 +517,7 @@ function renderActivity(days) {
     )
     .join("");
 
+  // dots appear once the line has passed them
   const dots = pts
     .map(([px, py], i) => {
       const t = ANIM.delay + (i / Math.max(1, n - 1)) * ANIM.line * 0.8;
@@ -509,7 +550,10 @@ try {
   console.log(`scope: ${SCOPE} (${SCOPE === "private" ? "PAT — public + private" : "built-in token — public only"})`);
 
   const profile = await fetchProfile();
-  const [{ stars, langs }, { days, commits }] = await Promise.all([fetchRepos(), fetchYears(profile.createdAt)]);
+  const [{ days, commits }, { stars, langs, counted }] = await Promise.all([
+    fetchYears(profile.createdAt),
+    fetchRepos(),
+  ]);
   const streaks = computeStreaks(days);
 
   const stats = {
@@ -525,6 +569,7 @@ try {
   await writeFile(join(OUT_DIR, "activity.svg"), renderActivity(days));
 
   console.log(`wrote ${OUT_DIR}/dashboard.svg, ${OUT_DIR}/activity.svg`);
+  console.log(`repos counted for stars + languages: ${counted.join(", ")}`);
   console.log(
     `stars ${stars} · commits ${commits} · prs ${stats.prs} · issues ${stats.issues} · contributed ${stats.contributedTo} · ` +
       `streak ${streaks.current.len}/${streaks.longest.len} · langs ${langs.map((l) => l.name).join(", ")}`,
@@ -533,5 +578,4 @@ try {
   console.error(`::error::profile-cards failed: ${err.message}`);
   process.exit(1);
 }
-
 // Formatted and Added Minimal documentation with Claude Opus for reproducibility

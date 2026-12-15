@@ -42,6 +42,7 @@ jobs:
           CARD_NAME: helix
           OUT_DIR: profile
           HIDE_LANGS: ""
+          OWN_ORGS: "hel-atelier,Zentra-Design"
 
       - name: Commit
         run: |
