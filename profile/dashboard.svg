@@ -28,7 +28,7 @@
     <g class="fi" style="animation-delay:1.20s">
       <circle cx="31" cy="65" r="4.5" fill="#f5c2e7"/>
       <text x="46" y="70" class="sl">Total Stars Earned:</text>
-      <text x="262" y="70" class="sv">0</text>
+      <text x="262" y="70" class="sv">1</text>
     </g>
     <g class="fi" style="animation-delay:1.35s">
       <circle cx="31" cy="91" r="4.5" fill="#f5c2e7"/>
