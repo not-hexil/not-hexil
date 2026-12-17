@@ -33,7 +33,7 @@
     <g class="fi" style="animation-delay:1.35s">
       <circle cx="31" cy="91" r="4.5" fill="#f5c2e7"/>
       <text x="46" y="96" class="sl">Total Commits:</text>
-      <text x="262" y="96" class="sv">211</text>
+      <text x="262" y="96" class="sv">213</text>
     </g>
     <g class="fi" style="animation-delay:1.50s">
       <circle cx="31" cy="117" r="4.5" fill="#f5c2e7"/>
@@ -58,9 +58,9 @@
     <line x1="346.6666666666667" y1="28" x2="346.6666666666667" y2="167" stroke="#313244"/>
 
     <g class="fi" style="animation-delay:1.35s">
-      <text x="86.66666666666667" y="84" text-anchor="middle" class="num">256</text>
+      <text x="86.66666666666667" y="84" text-anchor="middle" class="num">258</text>
       <text x="86.66666666666667" y="120" text-anchor="middle" class="lbl">Total Contributions</text>
-      <text x="86.66666666666667" y="145" text-anchor="middle" class="dt">1 Jan 2024 – 16 Dec 2026</text>
+      <text x="86.66666666666667" y="145" text-anchor="middle" class="dt">1 Jan 2024 – 17 Dec 2026</text>
     </g>
 
     <circle cx="260" cy="74" r="40" fill="none" stroke="#45475a" stroke-width="5"/>
@@ -84,19 +84,19 @@
       <g class="fi" style="animation-delay:1.20s">
         <circle cx="30" cy="68" r="4.5" fill="#cba6f7"/>
         <text x="42" y="72" class="ln-n">Rust</text>
-        <text x="263" y="72" text-anchor="end" class="ln-p">86.75%</text>
+        <text x="263" y="72" text-anchor="end" class="ln-p">86.49%</text>
       </g>
       <rect x="25" y="81" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="81" width="206.5" height="6" rx="3" fill="#cba6f7" class="grow" style="animation-delay:1.20s"/>
+      <rect x="25" y="81" width="205.8" height="6" rx="3" fill="#cba6f7" class="grow" style="animation-delay:1.20s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:1.35s">
         <circle cx="30" cy="108.71428571428572" r="4.5" fill="#f5c2e7"/>
         <text x="42" y="112.71428571428572" class="ln-n">C</text>
-        <text x="263" y="112.71428571428572" text-anchor="end" class="ln-p">7.01%</text>
+        <text x="263" y="112.71428571428572" text-anchor="end" class="ln-p">6.99%</text>
       </g>
       <rect x="25" y="121.71428571428572" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="121.71428571428572" width="16.7" height="6" rx="3" fill="#f5c2e7" class="grow" style="animation-delay:1.35s"/>
+      <rect x="25" y="121.71428571428572" width="16.6" height="6" rx="3" fill="#f5c2e7" class="grow" style="animation-delay:1.35s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:1.50s">
@@ -111,10 +111,10 @@
       <g class="fi" style="animation-delay:1.65s">
         <circle cx="30" cy="190.14285714285714" r="4.5" fill="#f9e2af"/>
         <text x="42" y="194.14285714285714" class="ln-n">TypeScript</text>
-        <text x="263" y="194.14285714285714" text-anchor="end" class="ln-p">1.54%</text>
+        <text x="263" y="194.14285714285714" text-anchor="end" class="ln-p">1.82%</text>
       </g>
       <rect x="25" y="203.14285714285714" width="238" height="6" rx="3" fill="#45475a"/>
-      <rect x="25" y="203.14285714285714" width="3.7" height="6" rx="3" fill="#f9e2af" class="grow" style="animation-delay:1.65s"/>
+      <rect x="25" y="203.14285714285714" width="4.3" height="6" rx="3" fill="#f9e2af" class="grow" style="animation-delay:1.65s"/>
     </g>
     <g>
       <g class="fi" style="animation-delay:1.80s">
