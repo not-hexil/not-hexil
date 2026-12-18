@@ -58,17 +58,17 @@
     <line x1="346.6666666666667" y1="28" x2="346.6666666666667" y2="167" stroke="#313244"/>
 
     <g class="fi" style="animation-delay:1.35s">
-      <text x="86.66666666666667" y="84" text-anchor="middle" class="num">258</text>
+      <text x="86.66666666666667" y="84" text-anchor="middle" class="num">259</text>
       <text x="86.66666666666667" y="120" text-anchor="middle" class="lbl">Total Contributions</text>
-      <text x="86.66666666666667" y="145" text-anchor="middle" class="dt">1 Jan 2024 – 17 Dec 2026</text>
+      <text x="86.66666666666667" y="145" text-anchor="middle" class="dt">1 Jan 2024 – 18 Dec 2026</text>
     </g>
 
     <circle cx="260" cy="74" r="40" fill="none" stroke="#45475a" stroke-width="5"/>
     <circle cx="260" cy="74" r="40" fill="none" stroke="#cba6f7" stroke-width="5" class="ring" style="animation-delay:1.20s" transform="rotate(-90 260 74)"/>
     <g class="fi" style="animation-delay:1.50s">
-      <text x="260" y="84" text-anchor="middle" class="cnum">4</text>
+      <text x="260" y="84" text-anchor="middle" class="cnum">5</text>
       <text x="260" y="140" text-anchor="middle" class="clbl">Current Streak</text>
-      <text x="260" y="162" text-anchor="middle" class="dt">13 Dec 2026 – 16 Dec 2026</text>
+      <text x="260" y="162" text-anchor="middle" class="dt">13 Dec 2026 – 17 Dec 2026</text>
     </g>
 
     <g class="fi" style="animation-delay:1.65s">
